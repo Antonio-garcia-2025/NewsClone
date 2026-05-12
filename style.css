@@ -1,0 +1,118 @@
+
+
+#nav  {
+    flex-direction: row-reverse;
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 1%;
+    
+}
+
+#nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+#nav ul li {
+    display: inline;
+}
+#nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+#nav ul li a:hover {
+    text-decoration: underline;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+main {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+article {
+    background-color: white;
+    padding: 20px;
+    flex: 1;
+}
+aside {
+    background-color: white;
+    padding: 20px;
+    width: 300px;
+}
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+/* --- ESTILOS BASE (Móvil First) --- */
+#btn-menu {
+    display: none; /* Escondemos el checkbox real */
+}
+
+.icon-menu {
+    font-size: 10px;
+    cursor: pointer;
+    padding: 1px;
+    border: 2px solid aquamarine;
+}
+
+.menu {
+    border: 2px solid black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80%; /* Ocupa casi toda la pantalla en móvil */
+    height: 100vh;
+    background: #333;
+    transition: transform 0.4s ease; /* Efecto de deslizamiento */
+    transform: translateX(-100%); /* Lo saca de la pantalla a la izquierda */
+    z-index: 1000;
+}
+
+/* EL TRUCO: Cuando el checkbox se marca, mueve el menú a su posición visible */
+#btn-menu:checked ~ .menu {
+    transform: translateX(0);
+}
+
+.menu ul {
+    list-style: none;
+    padding-top: 50px;
+}
+
+.menu ul li a {
+    display: block;
+    color: white;
+    padding: 20px;
+    text-decoration: none;
+}
+
+/* --- RESPONSIVE PARA PC --- */
+@media (min-width: 1024px) {
+    .icon-menu { display: none; } /* Esconde la hamburguesa en PC */
+    
+    .menu {
+        position: static; /* Quita el modo fijo */
+        width: auto;
+        height: auto;
+        transform: translateX(0); /* Siempre visible */
+        background: transparent;
+    }
+
+    .menu ul {
+        display: flex; /* Menú horizontal en PC */
+        padding-top: 0;
+    }
+}
+
+
